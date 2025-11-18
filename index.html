@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantea Dadkhah | Junior Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #050816;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 8, 22, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .logo span {
+      color: #f97316;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 0.15rem;
+      color: #cbd5f5;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #f97316;
+      transition: width 0.18s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #9ca3af;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #f97316;
+    }
+
+    .hero-subtitle {
+      max-width: 34rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.3rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #fb7185);
+      color: #020617;
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      border-color: #4b5563;
+      color: #e5e7eb;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      color: #9ca3af;
+    }
+
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.25), #020617);
+      border-radius: 1.5rem;
+      padding: 1.8rem 1.6rem;
+      text-align: center;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 22px 40px rgba(15, 23, 42, 0.85);
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1rem;
+      border-radius: 999px;
+      border: 2px solid rgba(248, 250, 252, 0.85);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .hero-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-links {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-links a {
+      font-size: 0.85rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.9);
+      color: #020617;
+    }
+
+    .hero-links a.secondary {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #e5e7eb;
+    }
+
+
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-text {
+      max-width: 640px;
+      color: #9ca3af;
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+    }
+
+
+
+    .skills-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1.1rem;
+      padding: 1.1rem 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .skill-card p {
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+
+    .projects-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .project-card {
+      background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.2), #020617);
+      border-radius: 1.3rem;
+      padding: 1.4rem 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .project-card h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #f97316;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-bottom: 0.85rem;
+    }
+
+    .project-links a {
+      font-size: 0.85rem;
+      color: #93c5fd;
+    }
+
+
+
+    .contact-box {
+      margin-top: 1.2rem;
+      max-width: 520px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1rem;
+      padding: 1.3rem 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .contact-box p {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-box a {
+      color: #93c5fd;
+      font-size: 0.9rem;
+    }
+
+
+    footer {
+      padding: 1.3rem 0 1.6rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      nav {
+        display: none; 
+      }
+
+      header {
+        text-align: center;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <div class="logo">PANTEA<span>.</span></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="tag">Junior Developer • PHP & Python</p>
+          <h1>Hi, I'm <span>Pantea</span> 👋</h1>
+          <p class="hero-subtitle">
+            Junior developer passionate about building web applications with PHP and Python.
+            I enjoy solving problems, learning new technologies and turning ideas into real projects.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View my projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact me</a>
+          </div>
+          <div class="hero-meta">
+            <span>📍 Based in: cyprus</span>
+            <span>✨ Open to internships & collaborations</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="avatar">P</div>
+          <h2>Pantea Dadkhah</h2>
+          <p>Junior Developer • PHP & Python Enthusiast</p>
+          <div class="hero-links">
+            <a href="https://github.com/panteaad" target="_blank" rel="noopener">GitHub</a>
+            <a href="#contact" class="secondary">Email me</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About me</h2>
+        <p class="section-text">
+          Hello! I'm a junior developer who loves building web applications using PHP and Python.
+          I enjoy learning by doing: taking university projects, turning them into real apps and
+          improving them step by step.
+        </p>
+        <p class="section-text">
+          Right now I'm focused on cleaning up my GitHub, documenting my work and creating a
+          portfolio that reflects who I am as a developer.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Languages</h3>
+            <p>PHP, Python, JavaScript, HTML, CSS</p>
+          </article>
+          <article class="skill-card">
+            <h3>Backend & Databases</h3>
+            <p>PHP (procedural), MySQL, basic REST APIs</p>
+          </article>
+          <article class="skill-card">
+            <h3>Tools</h3>
+            <p>Git & GitHub, VS Code, XAMPP, Linux basics</p>
+          </article>
+          <article class="skill-card">
+            <h3>Currently learning</h3>
+            <p>Better frontend design, TypeScript, deployment & CI/CD basics</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <h3>Food Delivery Web App</h3>
+            <p class="project-tag">PHP • MySQL • Stripe</p>
+            <p>
+              A food delivery web app with user authentication, restaurant & product management,
+              cart, orders and Stripe payment integration.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/panteaad/fooddelivey" target="_blank" rel="noopener">
+                View on GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3>PHP Blog Website</h3>
+            <p class="project-tag">PHP • MySQL</p>
+            <p>
+              A simple blog system built with PHP and MySQL where users can read posts and
+              manage content through an admin panel.
+            </p>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener">GitHub (coming soon)</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3>Python Automation Bot</h3>
+            <p class="project-tag">Python • Web Scraping</p>
+            <p>
+              A Python script that scrapes product numbers from websites and stores them
+              in a database for further processing.
+            </p>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener">GitHub (coming soon)</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3>Portfolio Website</h3>
+            <p class="project-tag">HTML • CSS • JS</p>
+            <p>
+              This portfolio website built to showcase my projects, skills and contact information,
+              inspired by modern developer portfolios.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/panteaad/portfolio" target="_blank" rel="noopener">
+                View on GitHub
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-text">
+          If you'd like to work together, have questions, or just want to say hi,
+          feel free to reach out 👇
+        </p>
+
+        <div class="contact-box">
+          <p>📧 Email:
+            <a href="mailto:Panteaadadkhah@gmail.com">Panteaadadkhah@gmail.com</a>
+          </p>
+          <p>📱 Phone:
+            <a href="tel:+905338771502">+90 533 877 1502</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Pantea Dadkhah. All rights reserved.</span>
+      <span>Built with ❤️ and a lot of coffee.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
